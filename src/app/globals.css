@@ -243,3 +243,17 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+
+/* Owner phone shortcuts are part of the flex layout, not a chat overlay. */
+.genizora-owner-shell {
+  --genizora-mobile-nav-height: 0px;
+}
+@media (max-width: 1023px) {
+  .genizora-owner-shell {
+    --genizora-mobile-nav-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .genizora-owner-nav {
+    height: var(--genizora-mobile-nav-height);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

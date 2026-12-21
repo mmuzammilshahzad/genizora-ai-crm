@@ -11,6 +11,7 @@ export type TemplateSlug =
   | 'out_of_office'
   | 'lead_qualifier'
   | 'follow_up_reminder'
+  | 'repeat_purchase_30d'
 
 export interface TemplateStepSeed {
   step_type: AutomationStepType
@@ -130,6 +131,27 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
         step_config: {
           text: t('follow_up_reminder.text'),
         },
+      },
+    ],
+  },
+  repeat_purchase_30d: {
+    slug: 'repeat_purchase_30d',
+    name: 'Repeat purchase · 30 days',
+    description:
+      'After a delivery tag is added, wait 30 days and check marketing consent before sending an approved WhatsApp template. Configure all three fields before activation.',
+    trigger_type: 'tag_added',
+    trigger_config: { tag_id: '' },
+    steps: [
+      { step_type: 'wait', step_config: { amount: 30, unit: 'days' } },
+      {
+        step_type: 'condition',
+        step_config: { subject: 'tag_presence', operand: '' },
+      },
+      {
+        step_type: 'send_template',
+        step_config: { template_name: '', language: 'en' },
+        parent_index: 1,
+        branch: 'yes',
       },
     ],
   },
